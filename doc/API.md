@@ -703,7 +703,9 @@ Lo usa la app: `AsistenciaDataSourceImpl.guardarFoto`.
 
 **Body:** [AsistenciaEmpleadoEscrituraDto](#modelo-asistenciaempleadoescrituradto)
 
-**Respuesta:** `IHttpActionResult` (sin esquema publicado)
+> `foto` va como base64 puro de la imagen JPEG, **sin** el prefijo `data:image/...;base64,`. Con el prefijo, o con IDs que no existen, el servidor responde `400` con `"Error interno del sistema, favor de ponerte en contacto con soporte."`.
+
+**Respuesta:** `201 Created` con un número en el body (p. ej. `286`); probablemente el id del registro guardado (sin confirmar con el backend).
 
 <a id="ep-post-asistenciaempleado-sincronizarasistenciadiaria"></a>
 ##### `POST /AsistenciaEmpleado/SincronizarAsistenciaDiaria`

@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 
 import '../../../../config/constants/environment.dart';
 import '../../../auth/infrastructure/errors/auth_errors.dart';
@@ -18,6 +21,24 @@ Exception mapApiError(Object error, {required String fallback}) {
   if (error is! DioException) return CustomError(fallback);
 
   final status = error.response?.statusCode;
+  if (kDebugMode) {
+    final req = error.requestOptions;
+    debugPrint('[API ERROR] ${req.method} ${req.path} → $status');
+    debugPrint('[API ERROR] respuesta: ${error.response?.data}');
+    final body = req.data;
+    if (body is Map) {
+      // Body listo para pegar en Postman; la foto se recorta para no saturar
+      // la consola (se indica su tamaño real).
+      final copia = Map<String, dynamic>.from(body);
+      final foto = copia['foto'];
+      if (foto is String && foto.length > 80) {
+        copia['foto'] = '${foto.substring(0, 60)}…(${foto.length} caracteres)';
+      }
+      debugPrint('[API ERROR] body: ${jsonEncode(copia)}');
+    } else if (body != null) {
+      debugPrint('[API ERROR] body: $body');
+    }
+  }
   if (status == 401 || status == 403) return SessionExpired();
 
   final data = error.response?.data;

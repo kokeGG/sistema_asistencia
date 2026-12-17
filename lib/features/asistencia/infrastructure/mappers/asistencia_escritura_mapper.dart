@@ -46,8 +46,9 @@ class AsistenciaEscrituraMapper {
     ...base(e, nomina: nomina, fecha: fecha),
     'id': e.asistenciaId,
     'biometrico': false,
-    // Igual que canvas.toDataURL() en la web.
-    'foto': 'data:image/jpeg;base64,$fotoBase64',
+    // Solo el base64, sin el prefijo "data:image/...;base64,": con el
+    // prefijo el servidor responde 400 "Error interno del sistema".
+    'foto': fotoBase64,
     'comentario': comentario,
   };
 

@@ -240,27 +240,23 @@ class AsistenciaCard extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: 8),
-            Row(
-              children: [
-                Expanded(
-                  child: _Columna(
-                    'Fecha asistencia',
-                    _guion(e.fechaAsistencia),
-                  ),
+            SizedBox(
+              width: double.infinity,
+              child: _Columna('Fecha asistencia', _guion(e.fechaAsistencia)),
+            ),
+            const SizedBox(height: 8),
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onDoubleTap: procesando
+                  ? null
+                  : () => _registrarSalida(context, ref),
+              child: SizedBox(
+                width: double.infinity,
+                child: _Columna(
+                  'Fecha salida (doble toque)',
+                  _guion(e.fechaSalida),
                 ),
-                Expanded(
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onDoubleTap: procesando
-                        ? null
-                        : () => _registrarSalida(context, ref),
-                    child: _Columna(
-                      'Fecha salida (doble toque)',
-                      _guion(e.fechaSalida),
-                    ),
-                  ),
-                ),
-              ],
+              ),
             ),
             if (e.comentario.isNotEmpty && e.comentario != '--') ...[
               const SizedBox(height: 8),

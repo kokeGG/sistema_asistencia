@@ -294,10 +294,77 @@ class _CentroCostoDialogState extends ConsumerState<_CentroCostoDialog> {
               return DropdownButtonFormField<int>(
                 initialValue: valor,
                 isExpanded: true,
-                decoration: const InputDecoration(labelText: 'Centro de costo'),
+                // Sin style explícito Flutter usa titleMedium (30px bold).
+                style: const TextStyle(fontSize: 14, color: AppColors.text),
+                menuMaxHeight: 360,
+                borderRadius: BorderRadius.circular(8),
+                icon: const Icon(Icons.keyboard_arrow_down),
+                hint: const Text(
+                  'Selecciona un centro de costo',
+                  style: TextStyle(fontSize: 14, color: Colors.grey),
+                ),
+                decoration: InputDecoration(
+                  labelText: 'Nuevo centro de costo',
+                  labelStyle: const TextStyle(color: Colors.grey, fontSize: 13),
+                  floatingLabelBehavior: FloatingLabelBehavior.always,
+                  isDense: true,
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 12,
+                  ),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8),
+                    borderSide: const BorderSide(color: Colors.grey),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8),
+                    borderSide: const BorderSide(
+                      color: AppColors.appBar,
+                      width: 2,
+                    ),
+                  ),
+                ),
+                // En el campo cerrado: una línea con elipsis.
+                selectedItemBuilder: (context) => [
+                  for (final s in lista)
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(
+                        s.nombre,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                ],
+                // En el listado: nombre completo y palomita en el actual.
                 items: [
                   for (final s in lista)
-                    DropdownMenuItem(value: s.id, child: Text(s.nombre)),
+                    DropdownMenuItem(
+                      value: s.id,
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              s.nombre,
+                              style: TextStyle(
+                                fontWeight: s.id == widget.empleado.sucursalId
+                                    ? FontWeight.w600
+                                    : FontWeight.normal,
+                              ),
+                            ),
+                          ),
+                          if (s.id == widget.empleado.sucursalId)
+                            const Icon(
+                              Icons.check,
+                              size: 18,
+                              color: AppColors.appBar,
+                            ),
+                        ],
+                      ),
+                    ),
                 ],
                 onChanged: (id) => setState(() => _sucursalId = id),
               );

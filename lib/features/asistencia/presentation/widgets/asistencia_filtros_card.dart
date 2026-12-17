@@ -163,11 +163,29 @@ class _NominaDropdown extends ConsumerWidget {
           style: _inputStyle,
           menuMaxHeight: 420,
           decoration: _underline('Tomar asistencia para la nómina:'),
+          // En el campo cerrado se muestra en una sola línea (con elipsis)…
+          selectedItemBuilder: (context) => nominas
+              .map(
+                (n) => Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    nominaTexto(n),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              )
+              .toList(),
+          // …pero en el listado desplegado el texto se muestra completo,
+          // ajustándose en varias líneas si es necesario.
           items: nominas
               .map(
                 (n) => DropdownMenuItem(
                   value: n.id,
-                  child: Text(nominaTexto(n), overflow: TextOverflow.ellipsis),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: Text(nominaTexto(n), softWrap: true),
+                  ),
                 ),
               )
               .toList(),
