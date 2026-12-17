@@ -131,3 +131,13 @@ flutter:
 # archive a < 4.1.0. Se fija image en 4.10.x hasta que pdf lo actualice.
 dependency_overrides:
   image: 4.10.1
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/icon.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/icon_foreground.png"
+  remove_alpha_ios: true
+  background_color_ios: "#FFFFFF"
